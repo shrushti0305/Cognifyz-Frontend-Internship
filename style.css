@@ -1,207 +1,161 @@
-/* style.css — Tasks 3, 4, 5, 6, 8 */
-
-/* ===========================
-   BASE
-=========================== */
 *, *::before, *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: 'Poppins', 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #4d0019 0%, #80002a 50%, #b38600 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    padding: 24px;
-    transition: background 0.5s ease;
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #4d0019 0%, #80002a 50%, #b38600 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #ffffff;
+  padding: 24px;
+  transition: background 0.5s ease;
 }
 
-/* ===========================
-   CARD
-=========================== */
 .glass-card {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 30px;
-    padding: 40px;
-    text-align: center;
-    max-width: 500px;
-    width: 100%;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-    margin: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  border-radius: 30px;
+  padding: 40px;
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  margin: 20px;
+}
+.glass-card .role-text {
+  color: #d4af37;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.glass-card .portfolio-link {
+  color: #ffffff;
+  font-size: 12px;
+  text-decoration: underline;
+}
+.glass-card h1 {
+  font-size: 32px;
+  margin-top: 25px;
+  color: #ffffff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+.glass-card h3 {
+  color: #ffffff;
+  margin-bottom: 16px;
 }
 
-/* ===========================
-   PROFILE IMAGE
-=========================== */
 .profile-img {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid #d4af37;
-    padding: 5px;
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #d4af37;
+  padding: 5px;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
 }
 
-/* ===========================
-   TEXT
-=========================== */
-.role-text {
-    color: #d4af37;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.portfolio-link {
-    color: white;
-    font-size: 12px;
-    text-decoration: underline;
-}
-.quote-section {
-    margin: 20px 0;
-    font-size: 14px;
-    font-style: italic;
-    color: #ffd700;
-}
-
-/* ===========================
-   BUTTONS
-=========================== */
 .gold-btn {
-    padding: 15px 40px;
-    border: none;
-    border-radius: 50px;
-    background: #d4af37;
-    color: #4d0019;
-    font-weight: bold;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.4s;
-    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+  padding: 15px 40px;
+  border: none;
+  border-radius: 50px;
+  background: #d4af37;
+  color: #4d0019;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.4s;
+  box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
 }
-
 .gold-btn:hover {
-    transform: scale(1.05);
-    background: #f1c40f;
+  transform: scale(1.05);
+  background: #f1c40f;
 }
 
-/* ===========================
-   FORM
-=========================== */
 .form-input {
-    width: 80%;
-    padding: 10px;
-    margin: 8px auto 2px auto;
-    border-radius: 8px;
-    border: 1.5px solid transparent;
-    display: block;
-    font-size: 14px;
-    outline: none;
-    transition: border 0.3s;
+  width: 80%;
+  padding: 10px;
+  margin: 8px auto 2px auto;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  display: block;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.3s;
 }
-
 .form-input:focus {
-    border-color: #d4af37;
-}
-
-/* FIX: textarea specific styles — separate rule, NOT nested */
-textarea.form-input {
-    height: 100px;
-    resize: none;
+  border-color: #d4af37;
 }
 
 .error-msg {
-    display: block;
-    color: #ff6b6b;
-    font-size: 12px;
-    margin-bottom: 6px;
-    min-height: 16px;
+  display: block;
+  color: #ff6b6b;
+  font-size: 12px;
+  margin-bottom: 6px;
+  min-height: 16px;
 }
 
 .success-msg {
-    color: #a8ff78;
-    font-size: 14px;
-    margin-top: 10px;
-    font-weight: bold;
+  color: #a8ff78;
+  font-size: 14px;
+  margin-top: 10px;
+  font-weight: bold;
 }
 
-/* ===========================
-   TASK 3: RESPONSIVE DESIGN
-=========================== */
-
-/* Tablet: up to 768px */
 @media (max-width: 768px) {
-    .glass-card {
-        padding: 32px 28px;
-        border-radius: 22px;
-        max-width: 90%;
-    }
-
-    .profile-img {
-        width: 130px;
-        height: 130px;
-    }
-
-    h1 { font-size: 26px; }
-
-    .gold-btn {
-        padding: 12px 30px;
-        font-size: 15px;
-    }
+  .glass-card {
+    padding: 32px 28px;
+    border-radius: 22px;
+    max-width: 90%;
+  }
+  .profile-img {
+    width: 130px;
+    height: 130px;
+  }
+  .gold-btn {
+    padding: 12px 30px;
+    font-size: 15px;
+  }
 }
-
-/* Mobile: up to 600px */
 @media (max-width: 600px) {
-    body {
-        padding: 16px;
-        justify-content: flex-start;
-        padding-top: 28px;
-    }
-
-    .glass-card {
-        padding: 28px 18px;
-        border-radius: 18px;
-        max-width: 100%;
-        margin: 12px 0;
-    }
-
-    .profile-img {
-        width: 110px;
-        height: 110px;
-    }
-
-    h1 { font-size: 22px; }
-
-    .gold-btn {
-        width: 100%;
-        padding: 13px 20px;
-        font-size: 14px;
-    }
-
-    .form-input {
-        width: 100%;
-    }
+  body {
+    padding: 16px;
+    justify-content: flex-start;
+    padding-top: 28px;
+  }
+  .glass-card {
+    padding: 28px 18px;
+    border-radius: 18px;
+    max-width: 100%;
+    margin: 12px 0;
+  }
+  .profile-img {
+    width: 110px;
+    height: 110px;
+  }
+  .gold-btn {
+    width: 100%;
+    padding: 13px 20px;
+    font-size: 14px;
+  }
+  .form-input {
+    width: 100%;
+  }
 }
-
-/* Large screens: 1200px+ */
 @media (min-width: 1200px) {
-    .glass-card {
-        max-width: 560px;
-        padding: 56px 60px;
-    }
-
-    h1 { font-size: 38px; }
-
-    .profile-img {
-        width: 170px;
-        height: 170px;
-    }
+  .glass-card {
+    max-width: 560px;
+    padding: 56px 60px;
+  }
+  .profile-img {
+    width: 170px;
+    height: 170px;
+  }
 }
+
+/*# sourceMappingURL=style.css.map */
