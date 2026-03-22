@@ -1,0 +1,174 @@
+// ===========================
+// TASK 8: CSS Preprocessing with Sass
+// styles.scss
+// ===========================
+
+// ----- VARIABLES -----
+$color-primary:     #4d0019;
+$color-primary-mid: #80002a;
+$color-gold:        #d4af37;
+$color-gold-light:  #f1c40f;
+$color-white:       #ffffff;
+$color-error:       #ff6b6b;
+$color-success:     #a8ff78;
+
+$font-main: 'Poppins', 'Segoe UI', sans-serif;
+
+$radius-card:  30px;
+$radius-btn:   50px;
+$radius-input: 8px;
+
+$shadow-card: 0 20px 50px rgba(0, 0, 0, 0.3);
+$shadow-btn:  0 10px 20px rgba(212, 175, 55, 0.3);
+$shadow-img:  0 0 20px rgba(212, 175, 55, 0.5);
+
+// ----- MIXINS -----
+@mixin glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: $shadow-card;
+}
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin respond-to($breakpoint) {
+    @if $breakpoint == 'mobile' {
+        @media (max-width: 600px) { @content; }
+    } @else if $breakpoint == 'tablet' {
+        @media (max-width: 768px) { @content; }
+    } @else if $breakpoint == 'large' {
+        @media (min-width: 1200px) { @content; }
+    }
+}
+
+// ----- BASE -----
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: $font-main;
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-mid 50%, #b38600 100%);
+    @include flex-center;
+    flex-direction: column;
+    color: $color-white;
+    padding: 24px;
+    transition: background 0.5s ease;
+}
+
+// ----- CARD -----
+.glass-card {
+    @include glass;
+    border-radius: $radius-card;
+    padding: 40px;
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    margin: 20px;
+    .role-text {
+    color: $color-gold;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.portfolio-link {
+    color: $color-white;
+    font-size: 12px;
+    text-decoration: underline;
+}
+
+    h1 {
+        font-size: 32px;
+        margin-top: 25px;
+        color: $color-white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    h3 { color: $color-white; margin-bottom: 16px; }
+}
+
+// ----- PROFILE IMAGE -----
+.profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid $color-gold;
+    padding: 5px;
+    box-shadow: $shadow-img;
+}
+
+// ----- BUTTON -----
+.gold-btn {
+    padding: 15px 40px;
+    border: none;
+    border-radius: $radius-btn;
+    background: $color-gold;
+    color: $color-primary;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: $shadow-btn;
+
+    &:hover {
+        transform: scale(1.05);
+        background: $color-gold-light;
+    }
+}
+
+// ----- FORM -----
+.form-input {
+    width: 80%;
+    padding: 10px;
+    margin: 8px auto 2px auto;
+    border-radius: $radius-input;
+    border: 1.5px solid transparent;
+    display: block;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.3s;
+
+    &:focus { border-color: $color-gold; }
+}
+
+.error-msg {
+    display: block;
+    color: $color-error;
+    font-size: 12px;
+    margin-bottom: 6px;
+    min-height: 16px;
+}
+
+.success-msg {
+    color: $color-success;
+    font-size: 14px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+// ----- RESPONSIVE -----
+@include respond-to('tablet') {
+    .glass-card { padding: 32px 28px; border-radius: 22px; max-width: 90%; }
+    .profile-img { width: 130px; height: 130px; }
+    .gold-btn { padding: 12px 30px; font-size: 15px; }
+}
+
+@include respond-to('mobile') {
+    body { padding: 16px; justify-content: flex-start; padding-top: 28px; }
+    .glass-card { padding: 28px 18px; border-radius: 18px; max-width: 100%; margin: 12px 0; }
+    .profile-img { width: 110px; height: 110px; }
+    .gold-btn { width: 100%; padding: 13px 20px; font-size: 14px; }
+    .form-input { width: 100%; }
+}
+
+@include respond-to('large') {
+    .glass-card { max-width: 560px; padding: 56px 60px; }
+    .profile-img { width: 170px; height: 170px; }
+}

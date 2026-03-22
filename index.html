@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shrushti | Frontend Journey 🚀</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="glass-card">
+        <div style="position: relative; display: inline-block;">
+            <img src="me.jpeg" alt="Shrushti Dev" class="profile-img">
+            <div style="position: absolute; bottom: 10px; right: 10px; background: #d4af37; padding: 5px; border-radius: 50%; font-size: 20px;">✨</div>
+        </div>
+
+        <h1>Shrushti</h1>
+        <p class="role-text">BCA GRADUATE | DEVELOPER</p>
+
+        <div id="api-section" class="quote-section">
+            <p id="quote">"Loading inspiration..."</p>
+        </div>
+
+        <button class="gold-btn" onclick="changeBackground()">Change Vibes ✨</button>
+        
+        <br><br>
+        <a href="https://shrushti0305.github.io/Portfolio/" target="_blank" class="portfolio-link">View Portfolio</a>
+    </div>
+
+    <div class="glass-card" style="padding: 30px;">
+        <h3>Contact Me 📩</h3>
+        <form action="https://formspree.io/f/xvzwnjpb" method="POST" id="contactForm">
+            
+            <input type="text" name="name" id="name" placeholder="Your Name" class="form-input" required>
+            <span id="nameError" class="error-msg"></span>
+
+            <input type="email" name="email" id="email" placeholder="Your Email" class="form-input" required>
+            <span id="emailError" class="error-msg"></span>
+
+            <textarea name="message" id="message" placeholder="Your Message" class="form-input" style="height: 100px; resize: none;" required></textarea>
+            
+            <button type="submit" id="submit-btn" class="gold-btn" style="margin-top: 15px; width: 100%;">
+                Send Message 🚀
+            </button>
+            
+            <p id="successMsg" style="margin-top: 15px; font-weight: bold;"></p>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
